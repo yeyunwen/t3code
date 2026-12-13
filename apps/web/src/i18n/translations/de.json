@@ -3625,17 +3625,12 @@
   ],
   "e9f7bbee69f6ff6b": [["items"], " und ", ["last"]],
   "6c9cb181dee397d3": ["Wartet · ", ["label"]],
-  "d6e16bc660376879": ["Läuft · ", ["label"]],
+  "bf0255adacf32cd6": ["Läuft im Hintergrund · ", ["label"]],
   "82aeb2358dc16045": ["Wartet auf ", ["groups"]],
-  "1bd9dfcadea4c554": ["Führt ", ["groups"], " aus"],
   "d0a56145cb89b208": "Wartet auf einen Subagenten",
-  "b20c254fc4f4c948": "Führt einen Subagenten aus",
   "70e182db5b885c48": "Wartet auf einen Befehl",
-  "fa2df246a03a7c18": "Führt einen Befehl aus",
   "026237597d7cf82d": "Wartet auf einen Monitor",
-  "40dd065b753f5977": "Führt einen Monitor aus",
   "e108919aa88baf5d": "Wartet auf eine Hintergrundaufgabe",
-  "dfc487f83a7aa517": "Führt eine Hintergrundaufgabe aus",
   "d76439d85a38e5fe": "Verfolgt das Ziel",
   "1a1e09aebc2abf9c": "Ziel pausiert",
   "d65b72af52d06bad": "Ziel blockiert",
@@ -10479,8 +10474,8 @@
       "v": "v"
     }
   ],
-  "9c5f184018ed82ab": [
-    "Läuft · ",
+  "05fdd5ff8fbe1475": [
+    "Läuft im Hintergrund · ",
     {
       "i": 1,
       "v": "v"

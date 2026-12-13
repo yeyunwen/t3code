@@ -871,13 +871,11 @@ export function presentPendingBackgroundWork(
     );
   const [only] = items;
   if (items.length === 1 && only !== undefined) {
-    const noun = resolve(BACKGROUND_WORK_KINDS[only.kind].singular);
-    const named = only.label !== noun;
-    const title = named
-      ? waiting
-        ? resolve(msg`Waiting · ${{ label: only.label }}`)
-        : resolve(msg`Running · ${{ label: only.label }}`)
-      : backgroundWorkSingleTitle(only.kind, waiting, resolve);
+    const title = !waiting
+      ? runningBackgroundWorkTitle(only.label, resolve)
+      : only.label === resolve(BACKGROUND_WORK_KINDS[only.kind].singular)
+        ? waitingOnSingleTaskTitle(only.kind, resolve)
+        : resolve(msg`Waiting · ${{ label: only.label }}`);
     return { title, items, waiting };
   }
   const counts = new Map<BackgroundWorkKind, number>();
@@ -887,24 +885,28 @@ export function presentPendingBackgroundWork(
     resolve,
   );
   return {
-    title: waiting ? resolve(msg`Waiting on ${{ groups }}`) : resolve(msg`Running ${{ groups }}`),
+    title: waiting
+      ? resolve(msg`Waiting on ${{ groups }}`)
+      : runningBackgroundWorkTitle(groups, resolve),
     items,
     waiting,
   };
 }
 
-function backgroundWorkSingleTitle(kind: BackgroundWorkKind, waiting: boolean, resolve: M): string {
+function runningBackgroundWorkTitle(label: string, resolve: M): string {
+  return resolve(msg`Running in background · ${{ label }}`);
+}
+
+function waitingOnSingleTaskTitle(kind: BackgroundWorkKind, resolve: M): string {
   switch (kind) {
     case "subagent":
-      return waiting ? resolve(msg("Waiting on a subagent")) : resolve(msg("Running a subagent"));
+      return resolve(msg("Waiting on a subagent"));
     case "command":
-      return waiting ? resolve(msg("Waiting on a command")) : resolve(msg("Running a command"));
+      return resolve(msg("Waiting on a command"));
     case "monitor":
-      return waiting ? resolve(msg("Waiting on a monitor")) : resolve(msg("Running a monitor"));
+      return resolve(msg("Waiting on a monitor"));
     case "background_task":
-      return waiting
-        ? resolve(msg("Waiting on a background task"))
-        : resolve(msg("Running a background task"));
+      return resolve(msg("Waiting on a background task"));
   }
 }
 

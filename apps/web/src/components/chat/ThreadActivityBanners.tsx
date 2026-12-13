@@ -262,7 +262,7 @@ export function backgroundWorkNowItem(
             </T>
           ) : (
             <T>
-              Running · <Var>{only.label}</Var>
+              Running in background · <Var>{only.label}</Var>
             </T>
           )}
         </>
